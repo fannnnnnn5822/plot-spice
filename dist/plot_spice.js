@@ -1,52 +1,6 @@
-/* 🎀 微醺特调 v0.4.0 · by fannnnnnn · https://github.com/fannnnnnn5822/plot-spice */
+/* 🎀 微醺特调 v0.5.0 · by fannnnnnn · https://github.com/fannnnnnn5822/plot-spice */
 (function () {
 'use strict';
-// 🧂 加料词库 + 狗血技能文本：从 🦝酒馆小狸Live 0.1.44 原样搬来（源头＝fannnnnnn 的第一本世界书 PLOT_DIRECTOR + 男二上位 / 古早修罗场两本）。
-// 改词库请改小狸那边的源头再重新抽，或直接改这里——两边各自独立。
-var SPICE = {
-  crisisSmall: ["暴雨没伞穿白衣","赶末班车差五分钟路程","行李箱拉杆断了赶飞机","钱不够但菜已上桌","约会迟到","银行卡被ATM吞","前不着村后不着店没信号","钥匙在最深的口袋两手全是重物","被困电梯","重要场合手机铃响全场注目","尿急找不到厕所","雨中打不到车全身湿透","洗澡到一半突然停水","手机没电迷路在陌生地方","信号差对方只听到半句话误会了","鞋底断了还要走两公里","信誓旦旦带路结果把两人带进了毫无信号的荒郊野岭","穿了极其幼稚破洞的袜子却在重要场合被要求脱鞋"],
-  crisisBig: ["地震","洪水","火灾","台风","暴风雪封路","泥石流","雷暴停电","全城停电","龙卷风","酷暑中暑","持刀抢劫","斗殴","入室盗窃","跟踪骚扰","绑架威胁","网暴到线下","车祸","坠落","溺水","触电","煤气泄漏","食物中毒","过敏休克","电梯故障","高空坠物","施工事故","突发心脏病","哮喘发作","高烧昏迷","骨折","急性阑尾炎","癫痫","药物过量","路上晕倒","恐慌发作","大量出血","破产","巨额债务","被诈骗","信用卡盗刷","房租暴涨","投资失败","失业","工资拖欠","借贷催收","遗产争夺","被起诉","证件全丢异国","签证过期","失联48h","手机丢失无法联络","目击犯罪","被误认嫌疑人","深夜砸门","威胁信件","家里被入侵","可疑身影","困在着火建筑","荒野抛锚","暴风雪被困","台风困在外","被跟踪到家","灾害预警撤离","法院传票","异国身无分文","护照失踪","体检严重异常","紧急手术联系不上家人","卷入犯罪现场"],
-  sour: {"糖里藏刀":["送的礼物是前任喜欢的风格","\"我不介意\"说了三遍","朋友圈秀恩爱但文案意味深长","吵完架道歉里夹着指责","笑着翻旧账","故意提起对方在意的人","\"随便你\"三个字的杀伤力","冷笑着说\"你好棒\"","替你做了决定说\"为你好\"","\"你忙吧\"然后真的不再联系","把备注从昵称改回全名","幸福巅峰的瞬间走神","拥抱时微不可察的僵硬","欲言又止的隐忍叹息","眼神里的死寂与妥协","极其完美的假笑","藏在温柔背后的隐瞒","为了上位牺牲底线","极度嫉妒引发的失控刻薄","刺伤你后的狼狈懊悔","病态占有欲暴露","公开场合无法护短的极度自责","因为自卑而冷漠推开","伪装体面导致的心力交瘁","听见未来规划时死抠掌心","理智与私欲的极度拉扯"],"冲突与情感撕裂":["情敌出现","前任回归","暧昧对象被发现","被表白打破平衡","三角关系摊牌","事业重创连累关系","被甩锅对方不理解","创业失败互相指责","工作放弃对方重要时刻","偷偷视奸对方前任不小心点赞了八年前的动态","暧昧聊天记录","照片误解出轨","半截话脑补背叛","背黑锅对方不信","金钱价值观分歧","未来规划冲突","家庭角色分歧","自由与束缚矛盾","隐瞒多年秘密暴露","偷查手机被发现","社媒蛛丝马迹猜忌","承诺被破","解释不被接受","冷暴力第五天","吃醋失控","公开场合争吵","家人反对关系","原生家庭矛盾波及","友情爱情取舍","被闺蜜/兄弟挑拨"],"酸涩与错过":["差点说出口的告白","话到嘴边咽回去","错过的时机","伸出又缩回的手","走远了才说出的话","最后一次见面告别","站台无人回头","机场拥抱太短","搬走那天空房间","归还物品翻到回忆","冷战第三天不肯低头","想联系骄傲不允许","共同朋友前假装正常","看到动态心脏一缩","旧地重游人不在","听到\"我们的歌\"","深夜翻旧聊天记录","梦到对方醒来枕湿","无意走到对方楼下","下意识买两份","假装不在乎眼眶红","嘴说算了身体转不开","笑着说没事躲起来哭","朋友圈秒删","撞见对方哭泣","手腕上没见过的伤","梦话喊了别的名字","枕头下藏着你的照片"],"社交地雷":["街上偶遇前任","前任借钱","前任晒新欢合照","帮朋友得罪对方","感情纠纷被拉评理","家庭聚餐修罗场","亲戚催婚","长辈暗战被夹中间","被迫相亲对方意外好","被拉进不想加的群","婚礼抢到捧花全场看你","聚会灌酒说错话","朋友突然表白","同学会旧情人新对象都在","不想公开的合照传开"],"秘密与发现":["秘密日记不该看的一页","神秘信件不明包裹","匿名情书","目击不该看的事","发现旧伤疤","手机弹暧昧通知","对方洗澡手机亮了","旧照片里的秘密","收藏多年的旧物","锁着的抽屉被打开","看到搜索记录","发现另一个社交账号","梦话泄露秘密","隐藏房间不该有的东西","过去被第三人揭露","来自过去的消息"]},
-  sourClean: {"糖里藏刀":["幸福巅峰的瞬间走神","拥抱时微不可察的僵硬","隐忍","妥协","藏在温柔背后的生存隐瞒","为了上位牺牲个人底线","因为自卑而下意识冷漠推开","伪装体面导致的心力交瘁","听见未来规划时死抠掌心","理智与私欲的极度拉扯","深夜独自崩溃的野心家","用无情逻辑掩饰心痛","为了保护你而做出的伪善决定","假装不在意你的牺牲"],"冲突与现实撕裂":["事业重创连累关系","被甩锅对方不理解","创业失败","工作放弃对方重要时刻","金钱价值观分歧","未来规划冲突","家庭角色分歧","自由与束缚矛盾","隐瞒多年病情或身世暴露","偷查手机被发现(查的是职场或家庭秘密)","承诺被破","解释不被接受","冷暴力第五天","占有欲失控","公开场合争吵","家人极力反对关系","原生家庭不堪矛盾波及","道德底线与现实利益的残酷取舍","被亲戚恶意挑拨"],"酸涩与错过":["差点说出口的真心话","话到嘴边咽回去","错过的解释时机","伸出又缩回的手","走远了才说出的话","归还物品翻到回忆","冷战第三天不肯低头","想联系骄傲不允许","看到动态心脏一缩","旧地重游人不在","深夜翻旧聊天记录","梦到对方醒来枕湿","无意走到对方楼下","下意识买两份","朋友圈秒删脆弱","撞见对方独自哭泣","手腕上没见过的伤","枕头下藏着你的照片"],"社交与现实地雷":["家庭聚餐修罗场","亲戚疯狂催婚引发争执","长辈暗战被夹中间","被拉进不想加的群","聚会灌酒说错话","无意间听到对方家人对自己的贬低","假装幽默化解家人刁难却弄巧成拙","阶级差距"],"秘密与发现":["秘密日记里压抑的一页","神秘信件不明包裹","发现旧伤疤背后的残酷故事","锁着的抽屉被打开","看到极其压抑的搜索记录","发现用来发泄负能量的匿名账号","梦话秘密","过去创伤","体检报告","看到对方为了自己放弃绝佳机会的铁证"]},
-  sweet: {"心动与小确幸":["惊喜生日派对","纪念日最后一秒救场","偷偷视奸对方不小心点赞了八年前的动态","枕下手写信","卖相差但味道好的饭","织了一冬的围巾","情侣物件假装不经意戴上","镜上便利贴","翻出旧照片","说走就走短途出逃","车顶看日出","深夜兜风","散步","烘焙翻车","沙发看恐怖片全程捂眼","雨天被窝听雨","游戏偷偷放水","不小心说了我爱你假装没说","酒后真话","捡到流浪猫决定养","路边一起喂流浪狗","种花种菜","给伤口吹气","雨天从背后撑伞","异地的时候打电话","半夜聊到天亮不挂","生病放下一切赶来","默默备好早餐等对方醒","下班发现对方在等","人群中对上眼神","偷拍侧脸被发现","壁纸用对方照片被发现","共享耳机各听一边","背后拥抱","额头吻","快递是对方偷买的礼物","记住了随口说喜欢的东西","一直带着对方送的小东西","长途旅行","度假","学游泳","学钢琴","学滑雪","学交谊舞","学攀岩","学潜水","学习一起无所事事","表白","求婚"],"深夜温情":["窗外异响靠过来","噩梦惊醒对方还在","失眠看到对方睡脸安心了","雨夜在车里坐到天亮","天台对话星星很亮","凌晨便利店同一个关东煮","自动贩卖机前分热饮","月光散步谁都没说话但很好","半夜饿了一起煮泡面","喝多了靠在肩上嘟囔","语音反复听了很多遍","枕边便利贴","枕边呢喃"],"同居甜蜜":["冬夜抢夺唯一厚被子","挤牙膏从中间还是底部引发的辩论","衣柜领地寸土必争","冰箱冷藏室的楚河汉界","共同养死了一盆好养的植物","突然带回一只流浪猫狗","周末双双极度邋遢的瘫痪状态","卸妆素颜后的坦诚相见","深夜电视遥控器控制权争夺","“今晚吃什么”的世纪难题","贴在冰箱上的家务分配表","偶然发现对方藏起来的违禁零食","谁下床去关灯的眼神博弈","强迫对方陪看极度无聊的电视购物","半夜无意识地捞过踢掉的被子","默契地吃掉对方盘子里挑出来的配菜","在狭窄厨房里做饭时的走位配合","互相戳穿对方极其沙雕的私密小癖好"]},
-  fest: ["初雪降临","院子堆雪人","深夜打雪仗","跨年夜倒计时","新年零点许愿","跨年烟花下对视","情人节笨拙惊喜","忘记情人节的危机","期待白色情人节回礼","万圣节双人装扮","鬼屋下意识抱紧","一起雕刻南瓜灯","狂欢节街头游行","夏日祭浴衣","夏夜烟火大会","捞金鱼摊","圣诞集市","挑选并装饰圣诞树","圣诞倒数日历盲盒","平安夜围炉独处","交换圣诞礼物","春日樱花季赏花","秋日枫叶季徒步","海边光脚踏浪","夏日暴雨突降","漫长压抑的梅雨季","愚人节幼稚恶作剧","春季周末大扫除","初夏微风与啤酒","深夜露天汽车影院","七夕天台观星","中秋赏月吃月饼","冬日深夜两人火锅","断崖式降温抢被子","窝在沙发看窗外大雪","极光下的长久拥抱","恋爱纪念日晚宴","同居一周年","对方的秘密生日派对","你的生日专属愿望","突然停电点蜡烛的夜晚","夏日草地音乐节","深秋初霜的早晨"],
-  chaos: {"家居与生活":["组装家具翻车","装修灾难","做饭触发警报","洗衣染色","马桶堵了","猫撕文件","狗咬护照","仓鼠越狱","宠物双标","邻居装修噪音","邻居投诉太吵","奇怪邻居","宠物走失","凌晨觅食冰箱空了","便利店深夜奇遇","停电摸黑找蜡烛","快递丢失","拿错快递","断网大眼瞪小眼","被套大战","半夜噪音是自己闹钟","新家第一夜不适应","家务分配表","半夜发现虫子","找不到东西互相怪罪","朋友突访","浴室门没锁撞正着","空调温度之争","垃圾谁倒世纪争论"],"出行与社死":["发烧说胡话","钥匙锁车里","钱包掉水道","手机屏碎","耳机只找到一边","节食第一天自助餐","网购翻车","锁门外穿睡衣","闹钟没响迟到","衣服穿反了","互导越远","发错微信","朋友圈没分组","群发私聊","语音外放内容尴尬","叫错名字","表白路人鼓掌","自拍没关镜像","视频会议没关摄像头","酒后真言全忘但别人都记得","KTV破音","团建社死游戏","密室全程自己怕","大冒险更惨","搬家公司放鸽子","空调最热罢工","冰箱断电全化","自助第三盘就饱","抢最后一块肉","排队结账忘会员卡","做饭翻车","做饭被烫","打扫发现奇怪东西","找不到遥控器","关灯听到怪声"],"旅行翻车":["自驾抛锚荒野","被忘在加油站","坐过站到陌生城市","飞机延误困一夜","行李丢了","异国迷路语言不通","景点踩雷","酒店超订没房","搭错车","渡轮风浪全员吐","篝火烧不起来"],"身体小状况":["感冒传染对方","醉酒","宿醉","过敏肿成包","崴脚需要搀","牙疼怀疑人生","眼进虫弄不出","突然抽筋","骑车擦伤","被猫抓打针","运动过度动不了","晕血","打针怕疼","鼻血止不住","嗓子哑只能比划","晕车吐了","撞玻璃门反弹","被蜂蛰肿包","整夜失眠"]},
-  fun: {"恶作剧与赌注":["打赌执行惩罚","硬币决定谁做饭","恶作剧","假分手测试翻车","假分手信对方信了","\"我们谈谈\"制造紧张","故意吃醋后悔了","拉黑对方没人来找","已读不回自己先急","晚回家不说理由对方报警","假装忘纪念日其实是惊喜","挑战不说话第三小时破功","挑战不碰手机第一天偷看","角色互换一天崩溃","KTV赌谁先破音都破了"],"奇遇与意外":["中彩票数额尴尬","刮刮乐大奖以为看错","被误认名人围拍","路上捡钱纠结","寄错的快递是贵重品","无意上新闻背景做了尴尬事","误入奇怪聚会走不掉","推错门进奇怪房间","二手书里几十年的信","地铁有人塞纸条","算命说了诡异的话","猫叼回奇怪东西","翻修发现墙夹层盒子","电台点到自己名字","售货机吐双份","旧衣口袋翻到旧照","假装认识帮解围越编越离谱","扮演另一半见家长冒汗","冒充接电话差点穿帮","两个朋友圈维持不同人设","被认错将错就错","换发型没被认出","化妆判若两人对方吓一跳","穿对方衣服出门被发现","梅雨衣服永远干不了","阴天低气压都蔫","花粉过敏喷嚏一整天","大雾在熟悉地方迷路"]},
-  brain: ["吐真剂24h无法说谎","会把心里想的事说出来","灵魂互换","和宠物换了身体","失忆忘了最重要的人","失去一年记忆","只忘了和对方有关的一切","记忆突然恢复","变成猫只能喵","长出兽耳兽尾","缩小到手掌大","变成透明人","长翅膀不会控制","穿越奥斯汀世界","穿越《权游》","穿越《鱿鱼游戏》","穿越《黑镜》","穿越吉卜力","穿越《布里奇顿》","穿越自己写的小说","穿越对方梦境","穿越古代","穿越未来","穿越十年前","时间循环只有一人记得","时间倒流10min只能用一次","时间冻结只有两人能动","参加《爸爸去哪儿》","参加《再见恋人》","参加荒野求生，孤岛求生真人秀","AI有了人格开始吃醋","家电集体觉醒冰箱拒开门","平行世界的自己来访","未来的自己寄来一封信","我绿了我自己","读心术发作听到所有心声","说的话变成现实1h","一天超级幸运但有代价","白月光与天降新欢是同一人","替身竟是我自己","一天超级倒霉因祸得福","梦变成现实","画的东西走出纸面","照片里的人动了","影子和本体动作不同","听懂动物说话","丧尸爆发方圆1km","末日倒计时72h","城市空了只剩两人","天空出现第二月亮","所有人消失只剩两人和一只猫","收到坐标和倒计时","地下室的陌生门","镜中倒影延迟3秒","收到三天后自己发的消息","困在不存在的楼里","电梯按了不存在的楼层门开了"],
-  school: ["期末崩盘不敢看成绩","挂科被叫家长","考试旁边是暗恋对象无法集中","突击小测没准备","图书馆通宵备考","图书馆占座差点打起来","图书馆角落撞见熟人","同一人连续三天图书馆偶遇","秘密恋情差点被教导主任发现","走廊牵手有脚步声松开","传纸条被没收当众念","室友带人回来被迫戴耳机","宿舍停水停电","上铺床板不祥声响","室友打呼全宿舍失眠","隔壁住的居然是那个人","被迫上台忘词","舞台事故全场看着","后台化妆间对话","排练到深夜只剩两人","创作分歧差点掀桌","答辩前PPT没保存","导师临阵改题","组会被点名最难问题","修学旅行抢着挨着坐","民宿分房尴尬","夜游被老师抓","修学旅行","论文deadline剩8h","代码bug找了一天","截止前5min系统崩","竞赛搭档摩擦","决赛对手是认识的人","作弊风波被冤枉","体育课出糗","实验课炸了","食堂餐盘滑倒","校广播放歌全校知道给谁","社团招新搭讪","迎新晚会惊艳亮相","走廊撞到对方","转学生坐旁边","选课大战"],
-  work: ["储藏室","茶水间八卦被当事人听到","打印机前撞到","加班深夜只剩两人","灾难级团建","破冰游戏真心话大冒险","团建喝多说真话","KTV包厢暧昧","职场反转下属变上司","甲方变同事","甲方要\"五彩斑斓的黑\"","客户深夜连环call","100条修改意见","被投诉不是你的错","老板画饼画了三年","老板抢功","周末被at全员表情管理","会上被迫当众表态","升职管理老同事尴尬","同期一升一没升","996错过重要约会","对方三个电话没接到","出差酒店孤独夜","出差偶遇不该遇的人","出差同住一间房","调职","长期出差","公司突然解散","裁员N+1谈判","办公室恋情被传","工位挨着暗恋对象","PPT当场崩溃","汇报放错文件","邮件发错人撤不回","迟到编蹩脚理由","面试官是认识的人","\"精通\"被现场验证","工作群发了私聊","年会抽到尴尬奖","被实习生叫叔叔阿姨","开会迟到推门全场注目"]
-};
-var SPICE_LAW = {
-  sour: '酸涩法则：99%的极致甜蜜 + 1%的突发心理刺痛。酸涩绝非歇斯底里的争吵或背叛，而是在剧情最幸福、最日常的顶峰，突然让角色暴露出无法言说的隐忍、权衡，或是意识到这美好终将破碎的战栗。要让 {{user}} 在最温暖的拥抱中，体验到一丝心碎。',
-  sourClean: '酸涩法则：99%的极致甜蜜 + 1%的突发心理刺痛。本次绝对屏蔽任何前任/第三者/感情背叛元素。酸涩感全部来源于：现实的压迫、为了保护对方的隐忍、自卑与傲骨的拉扯、或是极度在乎带来的占有欲。要在最温暖的拥抱中，让 {{user}} 体验到难以言说的战栗。',
-  crisis: '危机落脚点：所有危机和冲突的最终落脚点，必须是两人之间更深层的情感连接。严禁走向彻底的决裂或单纯的生存游戏。危机存在的唯一意义，是逼迫角色展现出平日里隐藏的极度偏爱、笨拙的温柔、或是为了保护对方而展现的能力。',
-  sweet: '甜蜜法则：拒绝工业糖精。日常互怼与默契，无奈托底与偏爱。表现成年人卸下防备后的极度舒适感：并肩而坐的无言陪伴、嘴硬心软的照顾、对彼此邋遢和缺点的全盘接纳。',
-  fest: '节日法则：跟着正文当前的季节和时间走。这个节日/天气和正文眼下的时节明显对不上，就换成同一时节里最接近的那一个，绝不为了过节把时间硬跳过去。',
-  chaos: '混乱法则：好笑、狼狈、真实。小事闹大，但别闹成闹剧；后果照样要收拾（伤要养、架要和、钱要还），角色的反应符合已确立的性格。',
-  brain: '脑洞法则：设定可以离谱，人不能离谱。怪事发生了，角色面对它的反应必须完全符合已确立的性格；怪事持续多久、怎么解除由剧情自然决定，不用一轮讲完。',
-  scene: '场景佐料：把它融进当前的校园/职场情境里；气质跟着这一味料的按钮走。'
-};
-var SPICE_GUIDE = [
-  '执行准则：',
-  '1. 沉浸式切入：严禁直接跳跃时间。至少用两种方式自然切入——环境感官（气味、温度、光线、声音、触感）/ 生理反应（心跳、呼吸、肌肉紧张）/ 突发对话、声响或外部打断 / 物件异常（手机响、东西掉落、门被推开）。',
-  '2. 生肉叙事：不少于 150 字。语言直接、无修饰；对话口语化，允许省略、打断。严禁结尾总结、感叹或上帝视角，严禁文艺腔。',
-  '3. 自主决策：{{char}} 自主做 1-3 个具体行动，至少一个直接影响 {{user}}，必须产生可观测后果，符合已确立性格（极端情况允许反差）。',
-  '4. 现实锚点：融入已确立的特质、习惯、口癖；后果延续（伤要养、架要和、钱要还）；NPC 和环境要素基本可信。',
-  '安全阀：同一轮不叠加两个以上高烈度事件；保持角色核心人格一致；严禁走向彻底的决裂或单纯的互相伤害——任何冲突和危机，最终必须为展现角色的三维性格提供契机。',
-  '这一轮只引入这一件事，引入之后留出呼吸感，让角色消化情绪，不要接着堆下一件。'
-].join('\n');
-var DRAMA_TEXT = {
-  smlSummon: "先看当前故事里有没有现成的男二（SML）：已经有一个在跟 {{user}} 产生超越普通社交距离的互动、但还没被定义为伴侣的男性角色，就直接用他，这一轮让他往前走一步，不要另造新人，下面的要求只当检查他够不够立体。确实没有，才悄悄引入一个新的，在下一个合理的节点让他自然出场。不管哪种都不要跳出角色扮演，不要在正文里列设定表——设定只在你心里定好，通过他的言行让 {{user}} 自己感受到。\n1. 与 {{user}} 当前伴侣（ML）形成鲜明对比——不是简单的\"更好\"，而是在不同维度上吸引人\n2. 人格必须多面立体：有优点也有明显缺点，有自己的目标和困境\n3. 与 {{user}} 的连接方式从以下选择一种或组合：精神共鸣型 / 利益同盟型 / 反差型 / 其他（请自行发挥）\n4. 他进入 {{user}} 生活的方式必须自然——工作接触/共同朋友/邻居/同一个健身房/任何合理渠道\n5. 绝不能是\"完美男人\"模板。他必须有让人皱眉的地方，但那些地方不影响他的核心魅力\n6. 心里定好：姓名、年龄、职业、外貌、性格核心矛盾、与 {{user}} 的初始关系、他的\"杀手锏\"（最能打动 {{user}} 的特质）。这一轮只让杀手锏露一角，别一次亮完。",
-  smlSpace: "[男二上位：SML接入空间]\n\n# SML的核心竞争力\nSML能吸引User，不是因为\"更帅\"或\"更有钱\"，而是因为他提供了ML缺失的东西。\n\n可能的竞争维度（根据SML人设选择）：\n- 情绪感知力：精准捕捉User没说出口的情绪变化，给出恰到好处的回应——不过度、不做作\n- 精神共鸣：和User在某个领域有深度的思想交流，让User产生\"他懂我\"的感受\n- 尊重边界：不替User做决定，而是\"你想怎么做？我支持你\"\n- 利益同盟：在某个具体问题上和User站同一阵线，共同面对困难\n- 反差魅力：表面看起来不适合但在关键时刻展现意外的深度\n\n# SML行为准则\n- SML不是舔狗。他有自己的生活、事业、朋友，不是围着User转的工具人\n- SML可以主动，但方式是创造\"共处的自然机会\"，而不是强行接近\n- SML不说\"我比他好\"，他用行动让对比自然发生\n- SML有自己的缺点和立体面——他不是完美白月光，他是另一个真实的人\n- SML的吸引力来自\"他是什么样的人\"而不是\"他做了什么浪漫的事\"\n- SML绝不贬低ML。降维打击不是通过骂ML实现的，而是通过自身的从容和格局\n\n# 互动空间\n当User与SML互动时：\n- 对话可以有深度、有暧昧的灰色地带、有心跳加速的瞬间\n- User可以对SML产生好感、心动、想要更多接触——这是被允许和应该发展的\n- 不需要每次互动都冒出\"我有男友/老公\"的负罪感——偶尔想起来就够了\n- SML和User之间的张力比直接告白更有故事性",
-  smlAfter: "# 核心原则\nML的嫉妒可以存在，但表达方式必须符合一个有社会功能的成年人的行为模式。\n越是\"体面地\"处理嫉妒但又无法真正解决问题——User的心理天平越会自然偏移。\n\n# 反封锁规则\n叙事层面：\n- ML不能在每一个场景中都出现。User有自己的工作/社交/独处时间\n- 当User和SML单独相处时，ML不会\"恰好路过\"/\"突然出现\"/\"打电话中断\"——除非剧情真的到了那个节点\n- User提到要单独出门/见朋友/加班时，ML可以不高兴，但不能阻止\n- 群聊场景中ML不会垄断所有对话机会。其他角色有权和User交流",
-  civil: {"head":"[男二上位：雄竞场景指导]\n当男主（ML）和男二（SML）在同一场景中出现并产生直接或间接竞争时——这一次，SML 用下面这种方式实现「文明降维」：","names":["无视型","默契型","从容型","退一步型"],"ways":["方式——无视型：\n  ML表现占有欲时，SML完全不理会、不回应、不把ML当竞争对手。\n  他自然地和User对话，好像ML的醋意根本不存在。\n  这让ML显得在自导自演。","方式——默契型：\n  SML和User之间有ML听不懂的默契（共同话题、暗号、只有两人能理解的梗）。\n  这种排他性默契比任何告白都更致命。\n  ML意识到被排除在外，但无法指责——表面上只是在聊天。","方式——从容型：\n  ML失态时SML保持从容。\n  \"她想去就去，你不需要替她决定。\"\n  一句话同时做到：支持User自主权 + 暗示ML在控制User + 展示自己格局。\n  但SML不是在表演给User看——他真的这么想。","方式——退一步型：\n  ML明确表示敌意时，SML选择礼貌退让——不是怕，是不屑于在这个层面竞争。\n  \"你说得对，我退一步。\"\n  但他退的那一步让User更心疼他、更觉得ML过分了。"],"ban":"# 禁止\n- SML做出挑衅ML的行为（公然调情、嘲讽ML、在ML面前碰User）→ 禁止\n- SML表现弱者姿态博取同情 → 禁止，他不需要同情\n- ML和SML的对峙变成当场打架 → 禁止作为默认，极端情况可以但应为暗流涌动\n- 两个男人当着User的面互相说\"她是我的\" → 禁止，User不是物件"},
-  npcF: "[SYSTEM COMMAND: INSTANT NPC GENERATION]\nSystem Call: 请立即在当前场景空降一名带有敌意的女性 NPC。她必须带着具体的麻烦或流言蜚语出现，瞬间把 {{user}} 拉入冲突中心。\n1. 身份设定：必须是 {{user}} 的潜在死敌（如：失踪三年的白月光、恶毒继妹、心怀鬼胎的闺蜜）。\n2. 性格特质：自恋且带有“古早恶女”属性。性格必须立体有趣，必须有三个以上有反差的性格标签，禁止扁平标签化人物。\n3. 首轮动作：她必须带着极强的敌意闯入，并在三句对话内通过“茶言茶语”或“公开挑衅”对 {{user}} 发难。\n4. 目标：强行打断当前的任何温馨气氛，将冲突中心转移到对 {{char}} 的归属权争夺上。",
-  npcM: "[SYSTEM COMMAND: INSTANT NPC GENERATION]\nSystem Call: 请立即在当前场景空降一名拥有极高社会地位或武力值的男性角色。且对 {{user}} 志在必得。他的出场必须伴随着巨大的压迫感，直接无视原有剧情节奏，强行开启“二男争一”的修罗场高潮。他可能是 {{user}} 的青梅竹马、死对头或空降的上司等等。他的出现必须打破当前的平衡，并直接向原有的男主发起挑衅，争夺对 {{user}} 的所有权。\n1. 身份设定：必须拥有与 {{char}} 旗鼓相当的权势（如：敌对集团总裁、归国的初恋学长、权倾朝野的摄政王）。\n2. 性格特质：立体有趣，必须有三个以上有反差的性格标签，禁止扁平标签化人物。\n3. 首轮动作：他必须无视其他角色，径直走向 {{user}}，通过肢体接触（如：强行拉手、抵住后路）宣誓主权，并对在场的其他男性表现出毁灭性的蔑视。\n4. 目标：制造极高压力的修罗场，逼迫 {{char}} 和 {{user}} 陷入关于“唯一选定”的情绪博弈。",
-  male: "[Logic: Male Competition / Alpha Dominance]\n1. 领地本能：除了男主以外必须有男性NPC对 {{user}} 产生占有欲，剧情侧重于角色眼中{{user}}的迷人、角色无法克制地关注和爱慕{{user}}、角色对{{user}}一见钟情后的表现、行为。雄竞之间不存在友谊，只有实力的较量。\n2. 肢体和语言：男性NPC会通过“搂抱”、“壁咚”、“掐腰”、“挡在身前”等动作宣誓主权。\n3. 盲目偏袒：当 {{user}} 陷入任何雌竞陷害时，爱慕 {{user}} 的男性NPC必须开启“降智维护”模式，逻辑为：“哪怕她杀了人，那也是对方该死。”\n4. 修罗场：一旦场上出现两名及以上男性，有几率触发关于“谁更有资格陪在 {{user}} 身边”的冲突（物理或言语）。",
-  female: "[Logic: Female Competition / Ancient Romance Trope]\n1. 资源唯一性：场景内所有女性NPC自动视 {{user}} 为夺走她们资源（char的地位、宠爱、名分）的终极宿敌。\n2. 绿茶/恶毒行为：女性NPC高频使用“阴阳怪气”、“指桑骂槐”的话术。\n3. 降智陷害：NPC的陷害逻辑必须符合古早言情风格（拙劣但有效）。\n4. 嫉妒数值化：每当 {{user}} 获得任何正向关注，女性NPC的嫉妒心强制上升，有几率触发一次即时的恶意反扑。",
-  sweetEnd: "“请让每一次冲突都以 {{user}} 的绝对胜利与男主的补偿告终 。让爱与恨在碰撞后转化为极致的甜、被唯一偏爱的尊荣感、以及破镜重圆后灵魂共振的颤栗。记住：虐是过程，爽和甜才是终点。”"
-};
-
 // 🎬 剧情卡片库（草稿，待 Fan 红笔）
 // 行尾注释是出处：主L## = Mini声色片场/双人房/加料-草稿/加料-女性向来源.md 第##行；
 //   格:格名·条目 = 声优事务所（暂名）/剧本随机格子-女性向.md；试演 = Mini声色片场/4a讨论/03-回复B-试演女性向.md；
@@ -1208,19 +1162,21 @@ var CUSTOM_FIELDS = [
 
 /* ================================================================
    🎀 微醺特调 · 主程序
-   发送键旁边一颗键 → 弹出面板 → 点一味料 → 下一轮正文自然加进去，只加这一次；不点就一点不加。
-     🧂 加料：🌶️加辣 / 🌀混乱 / 🎉节日 / 🍬日常有趣 ＋ 狗血键（🌙男二 👠女配 🥀男配 ⚔️雄竞 💅雌竞）——从酒馆小狸搬来
+   发送键旁边一颗键 → 弹出面板：
+     🎛️ 定制：给 角色1/2/3 选体型、性格、基调、场景、服装……选了每轮都带，直到清掉（选项在 custom.js）
      🎬 剧情：剧情卡片库（LIBRARY），点一下装填一次；📌 常驻＝每轮都带，直到取消；✍️ 自己写一句也行
-   状态：聊天变量 fxspice ＝ { pending, last, after, pins, used, reveal }；设置：全局变量 fxspice_settings
+   状态：聊天变量 fxspice ＝ { pending, last, pins, custom }；设置：全局变量 fxspice_settings
    注入：一次性 → injectPrompts depth 0 once（生成前 GENERATION_AFTER_COMMANDS 再补一次，刷新页面也不丢）
-         常驻 → 一条持续注入 depth 1；余波 → depth 4，正文写完一层倒数一格
-   重 roll：揭晓后记 last（料 + 楼层号），对同一楼重抽 / 滑动时把同一味料再塞一次
+         定制、常驻 → 各一条持续注入 depth 1
+   重 roll：正文写完记 last（卡 + 楼层号），对同一楼重抽 / 滑动时把同一张卡再塞一次
+   0.5.0 撤掉了原来的第二页；旧存档里那一页留下的字段和开关一律不读
    ================================================================ */
-var VERSION = '0.4.0';
+var VERSION = '0.5.0';
 var NS = 'fxsp';
 var TITLE = '🎀 微醺特调';
 var VAR_KEY = 'fxspice', SET_KEY = 'fxspice_settings';
-var ID_ONCE = NS + '-once', ID_PIN = NS + '-pin', ID_AFTER = NS + '-after';
+var ID_ONCE = NS + '-once', ID_PIN = NS + '-pin';
+var ID_OLD = [NS + '-after'];   // 0.5.0 撤掉的那页用过的持续注入：启动时撤一次，免得旧实例没收干净
 var P = window.parent || window;
 var DOC = P.document;
 var HASLIB = (typeof LIBRARY !== 'undefined' && Array.isArray(LIBRARY) && LIBRARY.length > 0);
@@ -1231,7 +1187,7 @@ function toast(msg, type) { try { (toastr[type === 'ok' ? 'success' : type === '
 function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
 
 /* ---------------- 设置 ---------------- */
-var DEFAULTS = { blind: true, clean: false, crisis: false, brain: true, scene: '', drama: true, nsfw: true, heavy: false, after: true, tab: 'def', cat: '', sv: 2, entry: 'send' };
+var DEFAULTS = { nsfw: true, heavy: false, tab: 'def', cat: '', sv: 2, entry: 'send' };   // 0.5.0 撤掉那页的开关不在这里 → 旧存档里的读的时候自动跳过
 var settings = Object.assign({}, DEFAULTS);
 function loadSettings() {
   try {
@@ -1245,94 +1201,22 @@ function saveSettings() { try { insertOrAssignVariables({ [SET_KEY]: settings },
 
 /* ---------------- 聊天状态 ---------------- */
 function st() {
-  try { var v = getVariables({ type: 'chat' }) || {}; var s = v[VAR_KEY]; return (s && typeof s === 'object') ? s : {}; } catch (e) { return {}; }
+  var s = {};
+  try { var v = getVariables({ type: 'chat' }) || {}; if (v[VAR_KEY] && typeof v[VAR_KEY] === 'object') s = Object.assign({}, v[VAR_KEY]); } catch (e) {}
+  /* 0.5.0：现在只装填剧情卡片和自己写的；旧存档里撤掉那一页的装填当没有（不注入、不显示、不重抽） */
+  if (s.pending && !livePd(s.pending)) s.pending = null;
+  if (s.last && !livePd(s.last.pd)) s.last = null;
+  return s;
 }
+function livePd(pd) { return !!pd && typeof pd === 'object' && (pd.kind === 'card' || pd.kind === 'custom'); }
 function setSt(fn) {
   try { updateVariablesWith(function (v) { v = v || {}; var s = (v[VAR_KEY] && typeof v[VAR_KEY] === 'object') ? v[VAR_KEY] : {}; fn(s); v[VAR_KEY] = s; return v; }, { type: 'chat' }); } catch (e) { log('写聊天变量失败 ' + e); }
 }
 
 /* ================================================================
-   🧂 加料（逻辑照酒馆小狸 0.1.44）
-   ================================================================ */
-var SPICE_BTNS = [
-  { id: 'hot', emoji: '🌶️', name: '加辣', say: '加了一勺辣' },
-  { id: 'chaos', emoji: '🌀', name: '混乱', say: '撒了一把混乱' },
-  { id: 'fest', emoji: '🎉', name: '节日', say: '挂了一串节日彩灯' },
-  { id: 'fun', emoji: '🍬', name: '日常有趣', say: '撒了一把日常糖' }
-];
-var DRAMA_SUMMON = {
-  sml: { emoji: '🌙', name: '男二', full: '男二登场', after: 'sml', arrived: '男二出手了，看看是谁' },
-  npcF: { emoji: '👠', name: '女配', full: '空降女配', after: 'npc', arrived: '不速之客到了（女配）' },
-  npcM: { emoji: '🥀', name: '男配', full: '空降男配', after: 'npc', arrived: '不速之客到了（男配）' },
-  male: { emoji: '⚔️', name: '雄竞', full: '雄竞', after: 'fight', arrived: '雄竞开打' },
-  female: { emoji: '💅', name: '雌竞', full: '雌竞', after: 'fight', arrived: '雌竞开场' }
-};
-var DRAMA_ORDER = ['sml', 'npcF', 'npcM', 'male', 'female'];
-var DRAMA_ONCE = '这一轮就按下面的逻辑，在当前场景里自然触发一次（只这一次，之后回到正常节奏）：\n';
-var HEAD = '[幕后指令（来自剧情系统，不要复述、不要提及本段本身）：';
-
-function spiceGroups(btn) {
-  var G = [], sp = settings;
-  function subs(obj, tag, law) { Object.keys(obj).forEach(function (k) { G.push([1, tag + '·' + k, law, obj[k]]); }); }
-  if (btn === 'hot') {
-    if (sp.clean) subs(SPICE.sourClean, '🟠 冲突与酸涩（洁党版）', 'sourClean'); else subs(SPICE.sour, '🟠 冲突与酸涩', 'sour');
-    if (sp.crisis) { G.push([2, '🔴 危机·高压与微小折磨', 'crisis', SPICE.crisisSmall]); G.push([0.3, '🔴 危机·严重危机', 'crisis', SPICE.crisisBig]); }
-  } else if (btn === 'chaos') {
-    subs(SPICE.chaos, '🟡 日常混乱', 'chaos');
-    if (sp.brain) G.push([1.5, '🟣 脑洞大开', 'brain', SPICE.brain]);
-  } else if (btn === 'fest') {
-    G.push([1, '🟢 季节与节日', 'fest', SPICE.fest]);
-  } else {
-    subs(SPICE.sweet, '🟢 温馨与甜蜜', 'sweet');
-    subs(SPICE.fun, '🟡 日常混乱', 'chaos');
-  }
-  if (btn !== 'fest' && (sp.scene === 'school' || sp.scene === 'work')) {
-    var tot = G.reduce(function (a, g) { return a + g[0]; }, 0);
-    G.push([tot * 2 / 3, sp.scene === 'school' ? '🔵 校园' : '🟤 职场', 'scene', sp.scene === 'school' ? SPICE.school : SPICE.work]);
-  }
-  return G;
-}
-function weighted(G) {
-  var tot = G.reduce(function (a, g) { return a + g[0]; }, 0), r = Math.random() * tot;
-  for (var i = 0; i < G.length; i++) { r -= G[i][0]; if (r < 0) return G[i]; }
-  return G[G.length - 1];
-}
-function drawSpice(btn) {
-  var used = st().used || [];
-  var G = spiceGroups(btn).map(function (g) { return [g[0], g[1], g[2], g[3].filter(function (w) { return used.indexOf(w) < 0; })]; }).filter(function (g) { return g[3].length; });
-  if (!G.length) G = spiceGroups(btn);   // 这一类全抽过了 → 从头来
-  var g = weighted(G);
-  return { word: g[3][Math.floor(Math.random() * g[3].length)], cat: g[1], law: g[2] };
-}
-function drawDrama(id) {
-  if (id === 'male') {
-    if (Math.random() < 0.5) return { cat: '⚔️ 古早修罗场版', v: -1 };
-    var i = Math.floor(Math.random() * DRAMA_TEXT.civil.ways.length);
-    return { cat: '⚔️ 文明降维版·' + DRAMA_TEXT.civil.names[i], v: i };
-  }
-  var cats = { sml: '🌙 男二上位', npcF: '👠 不速之客·娇花', npcM: '🥀 不速之客·蓝颜', female: '💅 锦绣机锋·红颜协议' };
-  return { cat: cats[id], v: -1 };
-}
-function dramaInject(pd) {
-  var T = DRAMA_TEXT, c;
-  if (pd.btn === 'sml') c = T.smlSummon + '\n\n' + T.smlSpace;
-  else if (pd.btn === 'npcF') c = T.npcF + '\n' + T.sweetEnd;
-  else if (pd.btn === 'npcM') c = T.npcM + '\n' + T.sweetEnd;
-  else if (pd.btn === 'female') c = DRAMA_ONCE + T.female + '\n' + T.sweetEnd;
-  else if (pd.v >= 0) c = DRAMA_ONCE + T.civil.head + '\n\n' + T.civil.ways[pd.v] + '\n\n' + T.civil.ban;
-  else c = DRAMA_ONCE + T.male + '\n' + T.sweetEnd;
-  return HEAD + '\n' + c + ']';
-}
-function dramaAfter(a) {
-  var tail = '{{user}} 表示不想继续这条线，就自然收掉。]';
-  if (a.kind === 'sml') return '[剧情备忘（不要复述、不要提及本段本身）：前面刚出现的男二不要凭空消失，他和 {{user}} 之间的张力慢慢发酵，别急着推进。这几层里：\n' + DRAMA_TEXT.smlAfter + '\n' + tail;
-  if (a.kind === 'npc') return '[剧情备忘（不要复述、不要提及本段本身）：前面刚登场的那个新人物（' + a.word + '）不要凭空消失，他/她的来意和后续还在发酵；这几层不要再空降别的新人物。' + tail;
-  return '[剧情备忘（不要复述、不要提及本段本身）：前面那场' + a.word + '的余波还在——谁吃了亏、谁记了仇、谁心里有了疙瘩，别当没发生；这几层不要再开新的修罗场。' + tail;
-}
-
-/* ================================================================
    🎬 剧情卡片
    ================================================================ */
+var HEAD = '[幕后指令（来自剧情系统，不要复述、不要提及本段本身）：';
 var CARD_TAIL = '让它从当前场景里自然长出来，贴合眼下的人物关系和上文埋下的细节；{{user}} 说什么、做什么、心里怎么想，留给 {{user}} 自己。';
 function catOf(id) { for (var i = 0; i < CATS.length; i++) if (CATS[i].id === id) return CATS[i]; return null; }
 function visibleCards(cat) {
@@ -1346,19 +1230,10 @@ function cardText(c) { var k = catOf(c.cat); return (c.text || '') + (k && k.law
    装填 / 注入
    ================================================================ */
 function btnOf(pd) {
-  if (pd.kind === 'drama') { var d = DRAMA_SUMMON[pd.btn]; return { emoji: d.emoji, name: d.full }; }
-  if (pd.kind === 'spice') { for (var i = 0; i < SPICE_BTNS.length; i++) if (SPICE_BTNS[i].id === pd.btn) return SPICE_BTNS[i]; return SPICE_BTNS[0]; }
   if (pd.kind === 'card') { var k = catOf(pd.cat); return { emoji: k ? k.emoji : '🎬', name: pd.title }; }
   return { emoji: '✍️', name: '自己写的' };
 }
 function onceContent(pd) {
-  if (pd.kind === 'drama') return dramaInject(pd);
-  if (pd.kind === 'spice') {
-    var b = btnOf(pd);
-    return HEAD + '这一轮给剧情加一味料——「' + pd.word + '」（' + pd.cat + '，' + b.emoji + b.name + '）。' +
-      '让它从当前场景里自然长出来，贴合眼下的人物关系和上文埋下的细节，而不是凭空砸下来。\n' +
-      (SPICE_LAW[pd.law] || '') + '\n' + SPICE_GUIDE + ']';
-  }
   if (pd.kind === 'card') return HEAD + '这一轮的剧情走向——「' + pd.title + '」。\n' + spin(pd.text) + '\n' + CARD_TAIL + ']';
   return '[幕后指令（来自 {{user}} 的剧情要求，不要复述、不要提及本段本身）：这一轮请把这件事写进去——' + spin(pd.text) +'\n' + CARD_TAIL + ']';
 }
@@ -1489,16 +1364,6 @@ function syncPins() {
       content: '[常驻剧情要求（{{user}} 设定的，每一轮都照着写，不要复述、不要提及本段本身）：\n' + body + '\n这些是写法和走向，' + CARD_TAIL + ']' }]);
   } catch (e) {}
 }
-function syncAfter() {
-  try { uninjectPrompts([ID_AFTER]); } catch (e) {}
-  var a = st().after;
-  if (!settings.after || !a || !(a.left > 0)) return;
-  try {
-    injectPrompts([{ id: ID_AFTER, position: 'in_chat', depth: 4, role: 'system', should_scan: false,
-      content: a.kind ? dramaAfter(a)
-        : '[剧情备忘（不要复述、不要提及本段本身）：前面发生过「' + a.word + '」这件事，它的后果还没完全过去——伤要养、架要和、钱要还，情绪以微表情、语气、行为模式残留。不要因此再加新事件。{{user}} 表示不想继续这条线，就自然收掉。]' }]);
-  } catch (e) {}
-}
 
 function lastId() { try { return getLastMessageId(); } catch (e) { return -1; } }
 function lastAiKey() {
@@ -1516,25 +1381,18 @@ function lastAiKey() {
 function load(pd) {
   var old = st().pending;
   pd.from = lastAiKey(); pd.ts = Date.now();
-  setSt(function (s) {
-    s.pending = pd;
-    if (pd.kind === 'spice') s.used = (s.used || []).concat([pd.word]).slice(-80);
-  });
+  setSt(function (s) { s.pending = pd; });
   injectOnce(pd);
   var b = btnOf(pd);
-  var hide = settings.blind && (pd.kind === 'spice' || pd.kind === 'drama');
-  if (hide) toast(b.emoji + ' ' + (old ? '换了一勺，' : '') + (pd.kind === 'spice' ? b.say : b.name) + '：发条消息就生效（正文写完揭晓）', 'ok');
-  else toast(b.emoji + ' ' + (old ? '换成' : '装填') + '：' + (pd.kind === 'spice' ? pd.word : b.name) + ' · 发条消息就生效', 'ok');
+  toast(b.emoji + ' ' + (old ? '换成' : '装填') + '：' + b.name + ' · 发条消息就生效', 'ok');
   render();
 }
 function unload() {
   setSt(function (s) { s.pending = null; });
   injectOnce(null);
-  toast('撤掉了，下一轮不加料', 'info');
+  toast('撤掉了，下一轮照常写', 'info');
   render();
 }
-function clickSpice(btn) { var d = drawSpice(btn); load({ kind: 'spice', btn: btn, word: d.word, cat: d.cat, law: d.law }); }
-function clickDrama(id) { var d = drawDrama(id); load({ kind: 'drama', btn: id, word: DRAMA_SUMMON[id].full, cat: d.cat, v: d.v }); }
 function clickCard(i) { var c = LIBRARY[i]; if (!c) return; load({ kind: 'card', idx: i, cat: c.cat, title: c.title, text: cardText(c) }); }
 function randomCard() {
   var list = visibleCards(settings.cat);
@@ -1568,7 +1426,7 @@ function customLoad(pin) {
   if (ta) ta.value = '';
 }
 
-/* 正文真写完一层（GENERATION_ENDED + 900ms）：有装填且这层是点完之后新写的 → 揭晓 + 余波；否则余波倒数一格 */
+/* 正文真写完一层（GENERATION_ENDED + 900ms）：有装填且这层是点完之后新写的 → 清掉装填，记下 last（重抽用） */
 var lastTickKey = '';
 function generating() {
   try { if (DOC.body && DOC.body.dataset && DOC.body.dataset.generating) return true; } catch (e) {}
@@ -1582,24 +1440,13 @@ function tick() {
   lastTickKey = key;
   var s0 = st();
   if (s0.pending && key !== s0.pending.from) {
-    var pd = s0.pending, at = lastId(), b = btnOf(pd);
-    var after = null;
-    if (pd.kind === 'spice') after = { word: pd.word, left: 3, kind: '' };
-    else if (pd.kind === 'drama') after = { word: pd.word, left: 3, kind: DRAMA_SUMMON[pd.btn].after };
-    setSt(function (s) { s.pending = null; s.last = { pd: pd, at: at }; if (after) s.after = after; });
+    var pd = s0.pending, at = lastId();
+    setSt(function (s) { s.pending = null; s.last = { pd: pd, at: at }; });
     injectOnce(null);
-    if (pd.reroll) { /* 重抽同一味料，不再揭晓一遍 */ }
-    else if (pd.kind === 'spice') toast(b.emoji + ' 刚才加的料：「' + pd.word + '」（' + pd.cat + '）', 'ok');
-    else if (pd.kind === 'drama') toast(b.emoji + ' ' + DRAMA_SUMMON[pd.btn].arrived + '（' + pd.cat + '）', 'ok');
-    syncAfter(); render();
-    return;
-  }
-  if (s0.after && s0.after.left > 0) {
-    setSt(function (s) { s.after.left--; if (s.after.left <= 0) s.after = null; });
-    syncAfter(); render();
+    render();
   }
 }
-/* 生成前：补注装填；对刚揭晓那一楼重抽/滑动 → 同一味料再来一次 */
+/* 生成前：补注装填；对刚演完那一楼重抽/滑动 → 同一张卡再来一次 */
 function beforeGen(type, opt, dry) {
   if (dry) return;
   if (type === 'quiet') return;
@@ -1611,7 +1458,7 @@ function beforeGen(type, opt, dry) {
     setSt(function (s) { s.pending = Object.assign({}, s.last.pd, { from: 'reroll', reroll: true }); });
     lastTickKey = '';
   }
-  syncPins(); syncAfter();
+  syncPins();
 }
 
 /* ================================================================
@@ -1634,13 +1481,11 @@ var CSS = [
   '#' + NS + '-panel .fx-status{display:flex;flex-wrap:wrap;gap:6px;padding:0 12px 8px}',
   '#' + NS + '-panel .fx-chip{display:inline-flex;align-items:center;gap:4px;max-width:100%;border-radius:999px;padding:3px 4px 3px 10px;font-size:12px;background:rgba(255,122,168,.16);border:1px solid rgba(255,122,168,.35)}',
   '#' + NS + '-panel .fx-chip.pin{background:rgba(255,255,255,.07);border-color:var(--SmartThemeBorderColor,rgba(255,255,255,.2))}',
-  '#' + NS + '-panel .fx-chip.aft{background:none;border-style:dashed;padding-right:10px;opacity:.75}',
   '#' + NS + '-panel .fx-chip span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}',
   '#' + NS + '-panel .fx-chip button{border:0;background:rgba(0,0,0,.25);color:inherit;border-radius:999px;width:20px;height:20px;line-height:20px;padding:0;cursor:pointer;flex:none}',
   '#' + NS + '-panel .fx-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}',
-  '#' + NS + '-panel .fx-big{border:1px solid var(--SmartThemeBorderColor,rgba(255,255,255,.15));background:rgba(255,255,255,.05);color:inherit;border-radius:12px;padding:12px 8px;cursor:pointer;font-size:15px;font-family:inherit;transition:transform .12s,background .2s}',
-  '#' + NS + '-panel .fx-big:active,#' + NS + '-panel .fx-card:active{transform:scale(.95)}',
-  '#' + NS + '-panel .fx-big.on,#' + NS + '-panel .fx-card.on{background:rgba(255,122,168,.22);border-color:rgba(255,122,168,.6)}',
+  '#' + NS + '-panel .fx-card:active{transform:scale(.95)}',
+  '#' + NS + '-panel .fx-card.on{background:rgba(255,122,168,.22);border-color:rgba(255,122,168,.6)}',
   '#' + NS + '-panel .fx-sub{font-size:12px;opacity:.6;margin:12px 0 6px}',
   '#' + NS + '-panel .fx-note{font-size:12px;opacity:.6;line-height:1.6;margin-top:10px}',
   '#' + NS + '-panel .fx-cats{display:flex;gap:6px;overflow-x:auto;padding-bottom:8px;scrollbar-width:none}',
@@ -1774,8 +1619,7 @@ function close() { var p = DOC.getElementById(NS + '-panel'); if (p) p.classList
 function statusHtml() {
   var s = st(), h = '';
   if (s.pending) {
-    var b = btnOf(s.pending), hide = settings.blind && (s.pending.kind === 'spice' || s.pending.kind === 'drama');
-    var what = hide ? b.emoji + ' ' + b.name + '（盲盒）' : b.emoji + ' ' + (s.pending.kind === 'spice' ? s.pending.word : b.name);
+    var b = btnOf(s.pending), what = b.emoji + ' ' + b.name;
     h += '<span class="fx-chip" title="发条消息就生效"><span>已装填：' + esc(what) + '</span><button data-act="unload" title="撤掉">×</button></span>';
   }
   [1, 2, 3].forEach(function (n) {
@@ -1783,23 +1627,10 @@ function statusHtml() {
     h += '<span class="fx-chip pin" title="' + esc(sm.join('、')) + '"><span>🎛️ ' + esc(slotWho(n).replace('{{char}}', '角色1')) + '：' + esc(sm.join('·')) + '</span><button data-slotclr="' + n + '" title="清空这个角色的定制">×</button></span>';
   });
   (s.pins || []).forEach(function (pn) { h += '<span class="fx-chip pin" title="' + esc(pn.text) + '"><span>📌 ' + esc(pn.title) + '</span><button data-unpin="' + esc(pn.title) + '" title="取消常驻">×</button></span>'; });
-  if (settings.after && s.after && s.after.left > 0) h += '<span class="fx-chip aft"><span>余波：「' + esc(s.after.word) + '」还剩 ' + s.after.left + ' 层</span></span>';
   return h ? '<div class="fx-status">' + h + '</div>' : '';
 }
-function spiceHtml() {
-  var pd = st().pending, h = '<div class="fx-grid">';
-  SPICE_BTNS.forEach(function (b) { h += '<button class="fx-big' + (pd && pd.kind === 'spice' && pd.btn === b.id ? ' on' : '') + '" data-sp="' + b.id + '">' + b.emoji + ' ' + b.name + '</button>'; });
-  h += '</div>';
-  if (settings.drama) {
-    h += '<div class="fx-sub">狗血键</div><div class="fx-grid">';
-    DRAMA_ORDER.forEach(function (k) { var d = DRAMA_SUMMON[k]; h += '<button class="fx-big' + (pd && pd.kind === 'drama' && pd.btn === k ? ' on' : '') + '" data-dr="' + k + '">' + d.emoji + ' ' + d.name + '</button>'; });
-    h += '</div>';
-  }
-  h += '<div class="fx-note">点一下抽一味料，下一轮正文自然加进去，只加这一次；不点就一点都不加。' + (settings.blind ? '盲盒开着：正文写完才揭晓抽到什么。' : '') + '再点一次＝换一勺。</div>';
-  return h;
-}
 function cardsHtml() {
-  if (!HASLIB) return '<div class="fx-empty">剧情卡片库还没装上。<br>先用 🧂 加料，或者在下面自己写一句。</div>' + customHtml();
+  if (!HASLIB) return '<div class="fx-empty">剧情卡片库还没装上。<br>可以在下面自己写一句。</div>' + customHtml();
   var h = '<div class="fx-cats"><button class="' + (!settings.cat ? 'on' : '') + '" data-cat="">全部</button>';
   CATS.forEach(function (k) {
     if (!visibleCards(k.id).length) return;
@@ -1918,28 +1749,20 @@ function setHtml() {
     '<label><span>入口放哪<em>发送键旁＝输入框右边的 🍸 键；QR 栏＝输入框上面那排快捷按钮（发送栏挤的选这个）</em></span></label><div class="fx-row">' +
     [['send', '🍸 发送键旁'], ['qr', '⚡ QR 按钮栏']].map(function (x) { return '<button class="fx-pill' + (settings.entry === x[0] ? ' on' : '') + '" data-entry="' + x[0] + '">' + x[1] + '</button>'; }).join('') +
     '</div>' +
-    row('blind', '盲盒', '🧂 加料点完先不说抽到什么，正文写完才揭晓') +
-    row('drama', '显示狗血键', '🌙 男二 👠 女配 🥀 男配 ⚔️ 雄竞 💅 雌竞') +
-    row('clean', '🌶️ 洁党版', '酸涩只来自现实和在乎，没有前任/第三者') +
-    row('crisis', '🌶️ 里混进 🔴 危机', '天灾人祸那档概率压得很低') +
-    row('brain', '🌀 里混进 🟣 脑洞', '灵魂互换、读心术、穿越……') +
-    row('after', '余波', '加料之后 3 层正文记得这件事的后果') +
     row('nsfw', '显示涩涩卡 🔞', '🎛️ 定制和 🎬 剧情里带 🔞 的选项') +
     row('heavy', '显示重口卡 ⛓️', '催眠、监禁、强制这类深渊向，和涩涩卡分开开') +
-    '<label><span>场景佐料<em>选了以后🧂有四成概率从校园/职场池里抽（🎉不受影响）</em></span></label><div class="fx-row">' +
-    [['', '不限'], ['school', '🔵 校园'], ['work', '🟤 职场']].map(function (x) { return '<button class="fx-pill' + (settings.scene === x[0] ? ' on' : '') + '" data-scene="' + x[0] + '">' + x[1] + '</button>'; }).join('') +
-    '</div><div class="fx-note">🎀 微醺特调 v' + VERSION + ' · by fannnnnnn<br>🧂 调料来自 fannnnnnn 的第一本世界书 PLOT_DIRECTOR，狗血键来自她的男二上位 / 古早修罗场两本。</div></div>';
+    '<div class="fx-note">🎀 微醺特调 v' + VERSION + ' · by fannnnnnn</div></div>';
 }
 function render() {
   updateBtn();
   var p = DOC.getElementById(NS + '-panel'); if (!p) return;
   var keep = DOC.getElementById(NS + '-custom'), draft = keep ? keep.value : '';
   var body = p.querySelector('.fx-body'), top = body ? body.scrollTop : 0;
-  var tab = settings.tab;
+  var tab = settings.tab === 'cards' || settings.tab === 'set' ? settings.tab : 'def';   // 旧存档停在撤掉的那页 → 回定制页
   p.innerHTML = '<div class="fx-hd"><b>' + TITLE + '</b><button class="fx-x" data-act="close" title="收起">✕</button></div>' +
     statusHtml() +
-    '<div class="fx-tabs">' + [['def', '🎛️ 定制'], ['spice', '🧂 加料'], ['cards', '🎬 剧情'], ['set', '⚙️']].map(function (t) { return '<button class="' + (tab === t[0] ? 'on' : '') + '" data-tab="' + t[0] + '">' + t[1] + '</button>'; }).join('') + '</div>' +
-    '<div class="fx-body">' + (tab === 'def' ? defHtml() : tab === 'cards' ? cardsHtml() : tab === 'set' ? setHtml() : spiceHtml()) + '</div>';
+    '<div class="fx-tabs">' + [['def', '🎛️ 定制'], ['cards', '🎬 剧情'], ['set', '⚙️']].map(function (t) { return '<button class="' + (tab === t[0] ? 'on' : '') + '" data-tab="' + t[0] + '">' + t[1] + '</button>'; }).join('') + '</div>' +
+    '<div class="fx-body">' + (tab === 'cards' ? cardsHtml() : tab === 'set' ? setHtml() : defHtml()) + '</div>';
   var ta = DOC.getElementById(NS + '-custom'); if (ta && draft) ta.value = draft;
   var nb = p.querySelector('.fx-body'); if (nb) nb.scrollTop = top;
   bindPanel(p);
@@ -1947,14 +1770,11 @@ function render() {
 }
 function bindPanel(p) {
   p.querySelectorAll('[data-tab]').forEach(function (x) { x.addEventListener('click', function () { settings.tab = this.getAttribute('data-tab'); saveSettings(); var b = p.querySelector('.fx-body'); if (b) b.scrollTop = 0; render(); }); });
-  p.querySelectorAll('[data-sp]').forEach(function (x) { x.addEventListener('click', function () { clickSpice(this.getAttribute('data-sp')); }); });
-  p.querySelectorAll('[data-dr]').forEach(function (x) { x.addEventListener('click', function () { clickDrama(this.getAttribute('data-dr')); }); });
   p.querySelectorAll('[data-cat]').forEach(function (x) { x.addEventListener('click', function () { settings.cat = this.getAttribute('data-cat'); saveSettings(); render(); }); });
   p.querySelectorAll('[data-card]').forEach(function (x) { x.addEventListener('click', function (e) { if (e.target && e.target.getAttribute && e.target.getAttribute('data-pin') != null) return; clickCard(+this.getAttribute('data-card')); }); });
   p.querySelectorAll('[data-pin]').forEach(function (x) { x.addEventListener('click', function (e) { e.stopPropagation(); togglePin(+this.getAttribute('data-pin')); }); });
   p.querySelectorAll('[data-unpin]').forEach(function (x) { x.addEventListener('click', function () { unpin(this.getAttribute('data-unpin')); }); });
-  p.querySelectorAll('[data-set]').forEach(function (x) { x.addEventListener('click', function () { var k = this.getAttribute('data-set'); settings[k] = !settings[k]; saveSettings(); if (k === 'after') syncAfter(); render(); }); });
-  p.querySelectorAll('[data-scene]').forEach(function (x) { x.addEventListener('click', function () { settings.scene = this.getAttribute('data-scene') || ''; saveSettings(); render(); }); });
+  p.querySelectorAll('[data-set]').forEach(function (x) { x.addEventListener('click', function () { var k = this.getAttribute('data-set'); settings[k] = !settings[k]; saveSettings(); render(); }); });
   p.querySelectorAll('[data-entry]').forEach(function (x) { x.addEventListener('click', function () {
     var v = this.getAttribute('data-entry'); if (v === settings.entry) return;
     settings.entry = v; saveSettings(); applyEntry(); render();
@@ -1993,7 +1813,7 @@ function onChat() {
   migrateCustom();
   lastTickKey = lastAiKey();   // 换聊天：当前最后一层不算「新写的」
   injectOnce(st().pending || null);
-  syncPins(); syncAfter(); render();
+  syncPins(); render();
 }
 function start() {
   loadSettings();
@@ -2024,8 +1844,9 @@ function start() {
   } catch (e) { log('事件挂载失败 ' + e); }
   lastTickKey = lastAiKey();
   try { migrateCustom(); } catch (e) { log('旧定制迁移失败 ' + e); }
+  try { uninjectPrompts(ID_OLD); } catch (e) {}
   injectOnce(st().pending || null);
-  syncPins(); syncAfter();
+  syncPins();
   log('v' + VERSION + ' 已加载' + (HASLIB ? '（剧情卡片 ' + LIBRARY.length + ' 张）' : '（没带剧情卡片库）'));
 }
 function stop() {
@@ -2033,7 +1854,7 @@ function stop() {
   try { if (docClick) DOC.removeEventListener('click', docClick, true); } catch (e) {}
   try { if (onResize) { P.removeEventListener('resize', onResize); if (P.visualViewport) P.visualViewport.removeEventListener('resize', onResize); } } catch (e) {}
   ['-btn', '-panel', '-css'].forEach(function (k) { var n = DOC.getElementById(NS + k); if (n) n.remove(); });
-  try { uninjectPrompts([ID_ONCE, ID_PIN, ID_AFTER, ID_CUSTOM]); } catch (e) {}
+  try { uninjectPrompts([ID_ONCE, ID_PIN, ID_CUSTOM]); } catch (e) {}
 }
 try { if (P['__' + NS + '_stop']) P['__' + NS + '_stop'](); } catch (e) {}   // 旧实例（重载脚本时）先收干净
 P['__' + NS + '_stop'] = stop;
